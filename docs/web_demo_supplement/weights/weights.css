@@ -1,0 +1,67 @@
+:root{--bg:#0a1117;--panel:#101c24;--line:#2b3c46;--ink:#f1f5f3;--muted:#aabdc3;--red:#d9483b;--red-deep:#B03A2E;--sun:#ffce78}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Microsoft JhengHei","Noto Sans TC","PingFang TC",system-ui,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:clamp(26px,5vw,40px);margin:.1em 0 .3em}
+h2{font-size:18px;margin:0 0 10px}
+.eyebrow{letter-spacing:.14em;color:var(--sun);font-size:13px;margin:0}
+.lead{color:var(--muted);max-width:900px}
+.lead b,.lead strong{color:var(--ink)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.controls{position:sticky;top:0;z-index:5;margin:18px 0;box-shadow:0 8px 24px #0008}
+.pick{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select{font:inherit;background:#0d171e;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:40px}
+#load{color:var(--muted);font-size:14px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#0d171e;color:var(--ink);cursor:pointer}
+button.active{border-color:var(--sun);color:var(--sun)}
+button.formal{border-color:var(--red);color:#fff;background:var(--red-deep)}
+.sliders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sliders label{display:grid;grid-template-columns:44px 1fr 58px;align-items:center;gap:8px}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+output{font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--muted);font-size:14px;margin:6px 0 0}
+.numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.formal-card{border:2px solid var(--red)}
+.formal-card h2,.formal-card .big{color:var(--red)}
+.big{font-size:clamp(30px,6vw,44px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.explore-card .big{color:var(--sun)}
+.sub{color:var(--muted);font-size:13px;margin:2px 0 8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.views .wide{grid-column:span 2}
+figure{margin:0}
+figcaption{font-weight:700;margin-bottom:8px}
+figcaption small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#000;image-rendering:auto}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bars{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px;color:var(--muted);margin-top:8px}
+.bars>div{display:flex;align-items:center;gap:8px}
+.bar{display:inline-block;width:120px;height:10px;border-radius:5px}
+.inferno{background:linear-gradient(90deg,#000004,#420a68,#932667,#dd513a,#fca50a,#fcffa4)}
+.viridis{background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725)}
+.diverge{background:linear-gradient(90deg,#2166ac,#92c5de,#f7f7f7,#f4a582,#b2182b)}
+.zoom{margin-top:14px}
+.zgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.zgrid canvas{image-rendering:pixelated}
+.zgrid figcaption{text-align:center;font-weight:400;font-size:14px;margin:6px 0 0}
+.how{margin-top:14px}
+.how ol{padding-left:1.2em;color:var(--muted)}
+.how b{color:var(--ink)}
+code{background:#0d171e;padding:1px 5px;border-radius:4px}
+a{color:var(--sun)}
+@media (max-width:860px){
+  .sliders,.numbers{grid-template-columns:1fr}
+  .views{grid-template-columns:1fr 1fr}
+  .views .wide{grid-column:span 2}
+  .zgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .controls{position:static}
+}
+@media (max-width:520px){
+  .views{grid-template-columns:1fr}
+  .views .wide{grid-column:auto}
+  .pair{grid-template-columns:1fr}
+  .zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}

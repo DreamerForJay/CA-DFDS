@@ -1,0 +1,54 @@
+{
+ "generated": "2026-12-12 04:25",
+ "generator": "CA-DFDS-finals/scripts/make_web_clips.py",
+ "note": "All CARLA simulation. Burned-in captions are Traditional Chinese.",
+ "clips": [
+  {
+   "id": "gui_operation",
+   "file": "clips/gui_operation.mp4",
+   "cover": "clips/gui_operation.jpg",
+   "purpose": "怎麼操作：在新版 GUI v3 選資料集影像 → 自動遮罩（YOLO11 → SAM）→ 6 種方法同時估測；近 1.7 m、中 3.7 m、遠 6.2 m。",
+   "duration_s": 19.0,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "file_size_mb": 0.37,
+   "crf": 26,
+   "source": "CA-DFDS-finals gui_new_v3.py --demo-record（實際執行畫面，只擷取 GUI 視窗）；完整版 results/demo/C-G1_gui/gui_v3_walkthrough.mp4"
+  },
+  {
+   "id": "camera_setup",
+   "file": "clips/camera_setup.mp4",
+   "cover": "clips/camera_setup.jpg",
+   "purpose": "怎麼架設：相機在本車前方、離地 0.8 m 朝前（40 mm、f/1.4、對焦 15 m）；距離量到前車「車尾」。側面與俯視視角和相機畫面同一時刻。",
+   "duration_s": 10.0,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "file_size_mb": 0.75,
+   "crf": 26,
+   "source": "CA-DFDS-finals scripts/gen_continuous.py S1 + make_continuous_assets.py（CARLA 0.10 Town10HD）"
+  },
+  {
+   "id": "continuous_approach",
+   "file": "clips/continuous_approach.mp4",
+   "cover": "clips/continuous_approach.jpg",
+   "purpose": "怎麼使用：前車連續接近 6.7 → 1.2 m（30 fps 連續渲染），每一幀實際推論，顯示估測距離、真實距離與誤差。",
+   "duration_s": 12.0,
+   "size": [
+    1280,
+    720
+   ],
+   "fps": 30,
+   "file_size_mb": 0.96,
+   "crf": 26,
+   "source": "CA-DFDS-finals results/demo/C-J1_continuous/S1_approach（per_frame.csv、summary.json）",
+   "per_frame_csv": "clips/continuous_approach.csv",
+   "note": "影片最後 2 秒為整段數據卡（summary.json）。"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIECAM02 通道權重探索 — CA-DFDS</title>
+<meta name="description" content="調整 J、a_c、b_c 三個通道的權重，觀察車輛邊緣清晰度特徵與 σ 的變化（CA-DFDS，CARLA 資料）">
+<link rel="stylesheet" href="weights.css">
+<script src="weights.js" defer></script>
+</head>
+<body>
+<main>
+  <header class="top">
+    <p class="eyebrow">CIECAM02 CHANNEL WEIGHTS</p>
+    <h1>色彩通道權重探索</h1>
+    <p class="lead">CA-DFDS 先把影像轉到 CIECAM02 色彩空間，取明度 <b>J</b> 與兩個色度 <b>a<sub>c</sub></b>、<b>b<sub>c</sub></b>，各自做拉普拉斯運算後<strong>加權相加</strong>，再取車輛遮罩內的標準差 σ 作為清晰度，最後由校正曲線換成距離。這裡調整的是三個通道的<strong>權重</strong>，不會改變相機拍到的影像。</p>
+  </header>
+
+  <section class="controls card" aria-label="選擇樣本與權重">
+    <div class="pick">
+      <label>車色 <select id="color"></select></label>
+      <label>距離 <select id="dist"></select></label>
+      <span id="load" role="status"></span>
+    </div>
+    <div class="presets" role="group" aria-label="預設權重">
+      <button data-p="formal" class="formal">正式校正權重</button>
+      <button data-p="J">只看 J</button>
+      <button data-p="ac">只看 a<sub>c</sub></button>
+      <button data-p="bc">只看 b<sub>c</sub></button>
+      <button data-p="reset">重設</button>
+      <button id="auto" aria-pressed="true">自動輪播：開</button>
+    </div>
+    <div class="sliders">
+      <label><span>w<sub>J</sub></span><input type="range" id="wJ" min="0" max="1" step="any"><output id="oJ"></output></label>
+      <label><span>w<sub>a<sub>c</sub></sub></span><input type="range" id="wa" min="0" max="1" step="any"><output id="oa"></output></label>
+      <label><span>w<sub>b<sub>c</sub></sub></span><input type="range" id="wb" min="0" max="1" step="any"><output id="ob"></output></label>
+    </div>
+    <p class="note" id="applied"></p>
+  </section>
+
+  <section class="numbers">
+    <div class="card formal-card">
+      <h2>正式結果（論文權重，固定）</h2>
+      <div class="big" id="fPred">—</div>
+      <dl>
+        <dt>權重 (w<sub>J</sub>, w<sub>a<sub>c</sub></sub>, w<sub>b<sub>c</sub></sub>)</dt><dd id="fW"></dd>
+        <dt>遮罩內清晰度 σ</dt><dd id="fS"></dd>
+        <dt>真實距離</dt><dd id="fGT"></dd>
+        <dt>誤差</dt><dd id="fE"></dd>
+      </dl>
+    </div>
+    <div class="card explore-card">
+      <h2>權重探索（不覆寫正式結果）</h2>
+      <div class="big" id="eS">—</div>
+      <p class="sub">目前權重的遮罩內清晰度 σ（以全解析度共變異矩陣精確計算）</p>
+      <dl>
+        <dt>相對正式 σ</dt><dd id="eR"></dd>
+        <dt>固定原校正曲線的探索輸出</dt><dd id="eD"></dd>
+      </dl>
+      <p class="note" id="eNote"></p>
+    </div>
+    <div class="card gray-card">
+      <h2>參考：灰階方法（原程式）</h2>
+      <dl>
+        <dt>灰階 σ</dt><dd id="gS"></dd>
+        <dt>灰階校正曲線估測</dt><dd id="gP"></dd>
+      </dl>
+      <p class="note">灰階 = 0.299R + 0.587G + 0.114B 後做拉普拉斯，有自己的校正曲線；它<strong>不等於</strong>「只看 J」。</p>
+    </div>
+  </section>
+
+  <section class="views">
+    <figure class="card"><figcaption>原圖＋車輛遮罩（手繪）<small>白框 = 下方放大區域</small></figcaption><canvas id="cImg" width="512" height="384"></canvas></figure>
+    <figure class="card wide"><figcaption>加權清晰度熱圖 |w<sub>J</sub>L<sub>J</sub> + w<sub>a<sub>c</sub></sub>L<sub>a<sub>c</sub></sub> + w<sub>b<sub>c</sub></sub>L<sub>b<sub>c</sub></sub>|<small>固定色階（所有權重、所有樣本相同）</small></figcaption>
+      <div class="pair"><canvas id="cHeat" width="512" height="384"></canvas><canvas id="cDiff" width="512" height="384"></canvas></div>
+      <div class="bars"><div><span class="bar inferno"></span><span id="heatScale"></span></div><div><span class="bar diverge"></span><span>右圖：與正式權重相比，藍 = 變弱、紅 = 變強</span></div></div>
+    </figure>
+    <figure class="card"><figcaption>J（明度）</figcaption><canvas id="cJ" width="512" height="384"></canvas><div class="bars"><span class="bar viridis"></span><span>0 – 100</span></div></figure>
+    <figure class="card"><figcaption>a<sub>c</sub>（紅–綠色度）</figcaption><canvas id="cA" width="512" height="384"></canvas><div class="bars"><span class="bar diverge"></span><span>−60 – +60</span></div></figure>
+    <figure class="card"><figcaption>b<sub>c</sub>（黃–藍色度）</figcaption><canvas id="cB" width="512" height="384"></canvas><div class="bars"><span class="bar diverge"></span><span>−60 – +60</span></div></figure>
+  </section>
+
+  <section class="zoom card">
+    <h2>同一個車輛邊緣放大（全解析度 192 × 192 像素）</h2>
+    <div class="zgrid">
+      <figure><canvas id="zImg" width="192" height="192"></canvas><figcaption>原圖</figcaption></figure>
+      <figure><canvas id="zJ" width="192" height="192"></canvas><figcaption>L<sub>J</sub></figcaption></figure>
+      <figure><canvas id="zA" width="192" height="192"></canvas><figcaption>L<sub>a<sub>c</sub></sub></figcaption></figure>
+      <figure><canvas id="zB" width="192" height="192"></canvas><figcaption>L<sub>b<sub>c</sub></sub></figcaption></figure>
+      <figure><canvas id="zHeat" width="192" height="192"></canvas><figcaption>加權熱圖</figcaption></figure>
+    </div>
+    <p class="note">L<sub>J</sub>、L<sub>a<sub>c</sub></sub>、L<sub>b<sub>c</sub></sub> 是各通道的拉普拉斯響應（固定色階，藍負紅正）。</p>
+  </section>
+
+  <section class="card how">
+    <h2>計算方式與資料來源</h2>
+    <ol>
+      <li>3×3 高斯 → sRGB → XYZ → CIECAM02（D65、L<sub>A</sub> = 2000/π × 0.2、Y<sub>b</sub> = 20、Average 環境）→ J、a<sub>c</sub> = C cos h、b<sub>c</sub> = C sin h。</li>
+      <li>三個通道各做 3×3 拉普拉斯，<b>先加權相加</b>得到 R，再取遮罩內 R 的母體標準差 σ。</li>
+      <li>因為是先融合再取標準差，σ 不能由三個通道各自的標準差相加得到；本頁用遮罩內三通道響應的 3×3 共變異矩陣 Σ（全解析度），σ(w) = √(wᵀΣw)，對任意權重都是精確值。</li>
+      <li>權重限制依正式程式（<code>reoptimize.py</code>）：每個權重 0–1，三者總和為 1。滑桿的值會正規化後才套用。</li>
+      <li>距離 = 二次校正曲線 d = c<sub>2</sub>σ² + c<sub>1</sub>σ + c<sub>0</sub>，這條曲線是用正式權重在白／灰／黑校正集擬合的。改了權重以後沿用同一條曲線的輸出只是探索，<b>不是重新校正後的估測</b>；σ 超出校正時的範圍就不顯示距離。</li>
+      <li>熱圖只是視覺化：每 4 個像素取 1 點的精確響應值；σ 一律用全解析度共變異矩陣計算。</li>
+    </ol>
+    <p class="note" id="srcNote">資料：CARLA 模擬，4 車色 × 1.2–6.7 m（shot 01），手繪遮罩。由 CA-DFDS-finals <code>scripts/export_web_supplement.py</code> 匯出；重現檢查見 <a href="baseline.json">baseline.json</a>。</p>
+  </section>
+</main>
+</body>
+</html>

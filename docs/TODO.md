@@ -47,3 +47,8 @@
 
 - 素材由 CA-DFDS-finals `scripts/export_web_assets.py` 產生，請勿手改；原始版（PNG、簡報用精華影片）在 CA-DFDS-finals `results/demo/` 與 Google Drive。
 - 數字口徑：全部為 CARLA 模擬；公平比較（深度模型線性校正後）CA-DFDS 0.337 m 與 UniDepthV2 0.357 m 相當，近距離 CA-DFDS 較準、遠距離 UniDepthV2 較準。
+
+## 2026-12-12 實驗室補充（尚未接到 `index.html`）
+- `assets/demo/` 新增：`C-B1_camera_setup/camera_views_short.mp4`（CARLA 第三人稱＋俯視，標出測距端點）、`C-G1_gui/`（GUI 實際操作 57.6 s）、`C-J1_continuous/S1–S3`、`C-L1_applications/S4–S5`（**CARLA 連續 30 fps、逐幀推論**；`video_short.mp4` 三聯畫面、`compare_short.mp4` 四方法比較、`per_frame.csv`、`summary.json`）。`manifest.json` 已更新。
+- `web_demo_supplement/`：回覆 `gradio_demo/LAB_CAPTURE_REQUEST.md`，含遮罩盤點與 48 張遮罩（`masks/`）、CIECAM02 通道權重互動頁（`weights/index.html`）、3 段 720p 短片（`clips/`）。說明見 `web_demo_supplement/README.md`。
+- 連續序列的數字與 480 張評測集是不同資料，不要混在同一張表。S5（AGV 低視角）是失敗案例。

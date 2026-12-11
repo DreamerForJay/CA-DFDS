@@ -1,0 +1,878 @@
+{
+ "note": "Hand-drawn masks of the original evaluation (one per distance T01–T12; the four colour folders hold byte-identical copies). Index: masks[color][distance_m]. Full-frame = the car fills the whole image (1.2 m).",
+ "generated": "2026-12-12",
+ "masks": {
+  "red": {
+   "1.2": {
+    "sample_id": "red_T01_1.2m",
+    "available": true,
+    "mask": "masks/png/red_T01_1.2m.png",
+    "overlay": "masks/overlay/red_T01_1.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1536
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": true
+   },
+   "1.7": {
+    "sample_id": "red_T02_1.7m",
+    "available": true,
+    "mask": "masks/png/red_T02_1.7m.png",
+    "overlay": "masks/overlay/red_T02_1.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1282
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.2": {
+    "sample_id": "red_T03_2.2m",
+    "available": true,
+    "mask": "masks/png/red_T03_2.2m.png",
+    "overlay": "masks/overlay/red_T03_2.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1147
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.7": {
+    "sample_id": "red_T04_2.7m",
+    "available": true,
+    "mask": "masks/png/red_T04_2.7m.png",
+    "overlay": "masks/overlay/red_T04_2.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1075
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.2": {
+    "sample_id": "red_T05_3.2m",
+    "available": true,
+    "mask": "masks/png/red_T05_3.2m.png",
+    "overlay": "masks/overlay/red_T05_3.2m.jpg",
+    "bbox_xyxy": [
+     40,
+     0,
+     2035,
+     1047
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.7": {
+    "sample_id": "red_T06_3.7m",
+    "available": true,
+    "mask": "masks/png/red_T06_3.7m.png",
+    "overlay": "masks/overlay/red_T06_3.7m.jpg",
+    "bbox_xyxy": [
+     157,
+     0,
+     1904,
+     1008
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.2": {
+    "sample_id": "red_T07_4.2m",
+    "available": true,
+    "mask": "masks/png/red_T07_4.2m.png",
+    "overlay": "masks/overlay/red_T07_4.2m.jpg",
+    "bbox_xyxy": [
+     273,
+     0,
+     1799,
+     960
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.7": {
+    "sample_id": "red_T08_4.7m",
+    "available": true,
+    "mask": "masks/png/red_T08_4.7m.png",
+    "overlay": "masks/overlay/red_T08_4.7m.jpg",
+    "bbox_xyxy": [
+     349,
+     0,
+     1705,
+     952
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.2": {
+    "sample_id": "red_T09_5.2m",
+    "available": true,
+    "mask": "masks/png/red_T09_5.2m.png",
+    "overlay": "masks/overlay/red_T09_5.2m.jpg",
+    "bbox_xyxy": [
+     413,
+     0,
+     1641,
+     929
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.7": {
+    "sample_id": "red_T10_5.7m",
+    "available": true,
+    "mask": "masks/png/red_T10_5.7m.png",
+    "overlay": "masks/overlay/red_T10_5.7m.jpg",
+    "bbox_xyxy": [
+     467,
+     0,
+     1587,
+     916
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.2": {
+    "sample_id": "red_T11_6.2m",
+    "available": true,
+    "mask": "masks/png/red_T11_6.2m.png",
+    "overlay": "masks/overlay/red_T11_6.2m.jpg",
+    "bbox_xyxy": [
+     513,
+     0,
+     1549,
+     903
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.7": {
+    "sample_id": "red_T12_6.7m",
+    "available": true,
+    "mask": "masks/png/red_T12_6.7m.png",
+    "overlay": "masks/overlay/red_T12_6.7m.jpg",
+    "bbox_xyxy": [
+     546,
+     0,
+     1505,
+     886
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   }
+  },
+  "green": {
+   "1.2": {
+    "sample_id": "green_T01_1.2m",
+    "available": true,
+    "mask": "masks/png/green_T01_1.2m.png",
+    "overlay": "masks/overlay/green_T01_1.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1536
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": true
+   },
+   "1.7": {
+    "sample_id": "green_T02_1.7m",
+    "available": true,
+    "mask": "masks/png/green_T02_1.7m.png",
+    "overlay": "masks/overlay/green_T02_1.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1282
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.2": {
+    "sample_id": "green_T03_2.2m",
+    "available": true,
+    "mask": "masks/png/green_T03_2.2m.png",
+    "overlay": "masks/overlay/green_T03_2.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1147
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.7": {
+    "sample_id": "green_T04_2.7m",
+    "available": true,
+    "mask": "masks/png/green_T04_2.7m.png",
+    "overlay": "masks/overlay/green_T04_2.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1075
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.2": {
+    "sample_id": "green_T05_3.2m",
+    "available": true,
+    "mask": "masks/png/green_T05_3.2m.png",
+    "overlay": "masks/overlay/green_T05_3.2m.jpg",
+    "bbox_xyxy": [
+     40,
+     0,
+     2035,
+     1047
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.7": {
+    "sample_id": "green_T06_3.7m",
+    "available": true,
+    "mask": "masks/png/green_T06_3.7m.png",
+    "overlay": "masks/overlay/green_T06_3.7m.jpg",
+    "bbox_xyxy": [
+     157,
+     0,
+     1904,
+     1008
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.2": {
+    "sample_id": "green_T07_4.2m",
+    "available": true,
+    "mask": "masks/png/green_T07_4.2m.png",
+    "overlay": "masks/overlay/green_T07_4.2m.jpg",
+    "bbox_xyxy": [
+     273,
+     0,
+     1799,
+     960
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.7": {
+    "sample_id": "green_T08_4.7m",
+    "available": true,
+    "mask": "masks/png/green_T08_4.7m.png",
+    "overlay": "masks/overlay/green_T08_4.7m.jpg",
+    "bbox_xyxy": [
+     349,
+     0,
+     1705,
+     952
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.2": {
+    "sample_id": "green_T09_5.2m",
+    "available": true,
+    "mask": "masks/png/green_T09_5.2m.png",
+    "overlay": "masks/overlay/green_T09_5.2m.jpg",
+    "bbox_xyxy": [
+     413,
+     0,
+     1641,
+     929
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.7": {
+    "sample_id": "green_T10_5.7m",
+    "available": true,
+    "mask": "masks/png/green_T10_5.7m.png",
+    "overlay": "masks/overlay/green_T10_5.7m.jpg",
+    "bbox_xyxy": [
+     467,
+     0,
+     1587,
+     916
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.2": {
+    "sample_id": "green_T11_6.2m",
+    "available": true,
+    "mask": "masks/png/green_T11_6.2m.png",
+    "overlay": "masks/overlay/green_T11_6.2m.jpg",
+    "bbox_xyxy": [
+     513,
+     0,
+     1549,
+     903
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.7": {
+    "sample_id": "green_T12_6.7m",
+    "available": true,
+    "mask": "masks/png/green_T12_6.7m.png",
+    "overlay": "masks/overlay/green_T12_6.7m.jpg",
+    "bbox_xyxy": [
+     546,
+     0,
+     1505,
+     886
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   }
+  },
+  "blue": {
+   "1.2": {
+    "sample_id": "blue_T01_1.2m",
+    "available": true,
+    "mask": "masks/png/blue_T01_1.2m.png",
+    "overlay": "masks/overlay/blue_T01_1.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1536
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": true
+   },
+   "1.7": {
+    "sample_id": "blue_T02_1.7m",
+    "available": true,
+    "mask": "masks/png/blue_T02_1.7m.png",
+    "overlay": "masks/overlay/blue_T02_1.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1282
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.2": {
+    "sample_id": "blue_T03_2.2m",
+    "available": true,
+    "mask": "masks/png/blue_T03_2.2m.png",
+    "overlay": "masks/overlay/blue_T03_2.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1147
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.7": {
+    "sample_id": "blue_T04_2.7m",
+    "available": true,
+    "mask": "masks/png/blue_T04_2.7m.png",
+    "overlay": "masks/overlay/blue_T04_2.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1075
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.2": {
+    "sample_id": "blue_T05_3.2m",
+    "available": true,
+    "mask": "masks/png/blue_T05_3.2m.png",
+    "overlay": "masks/overlay/blue_T05_3.2m.jpg",
+    "bbox_xyxy": [
+     40,
+     0,
+     2035,
+     1047
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.7": {
+    "sample_id": "blue_T06_3.7m",
+    "available": true,
+    "mask": "masks/png/blue_T06_3.7m.png",
+    "overlay": "masks/overlay/blue_T06_3.7m.jpg",
+    "bbox_xyxy": [
+     157,
+     0,
+     1904,
+     1008
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.2": {
+    "sample_id": "blue_T07_4.2m",
+    "available": true,
+    "mask": "masks/png/blue_T07_4.2m.png",
+    "overlay": "masks/overlay/blue_T07_4.2m.jpg",
+    "bbox_xyxy": [
+     273,
+     0,
+     1799,
+     960
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.7": {
+    "sample_id": "blue_T08_4.7m",
+    "available": true,
+    "mask": "masks/png/blue_T08_4.7m.png",
+    "overlay": "masks/overlay/blue_T08_4.7m.jpg",
+    "bbox_xyxy": [
+     349,
+     0,
+     1705,
+     952
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.2": {
+    "sample_id": "blue_T09_5.2m",
+    "available": true,
+    "mask": "masks/png/blue_T09_5.2m.png",
+    "overlay": "masks/overlay/blue_T09_5.2m.jpg",
+    "bbox_xyxy": [
+     413,
+     0,
+     1641,
+     929
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.7": {
+    "sample_id": "blue_T10_5.7m",
+    "available": true,
+    "mask": "masks/png/blue_T10_5.7m.png",
+    "overlay": "masks/overlay/blue_T10_5.7m.jpg",
+    "bbox_xyxy": [
+     467,
+     0,
+     1587,
+     916
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.2": {
+    "sample_id": "blue_T11_6.2m",
+    "available": true,
+    "mask": "masks/png/blue_T11_6.2m.png",
+    "overlay": "masks/overlay/blue_T11_6.2m.jpg",
+    "bbox_xyxy": [
+     513,
+     0,
+     1549,
+     903
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.7": {
+    "sample_id": "blue_T12_6.7m",
+    "available": true,
+    "mask": "masks/png/blue_T12_6.7m.png",
+    "overlay": "masks/overlay/blue_T12_6.7m.jpg",
+    "bbox_xyxy": [
+     546,
+     0,
+     1505,
+     886
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   }
+  },
+  "black": {
+   "1.2": {
+    "sample_id": "black_T01_1.2m",
+    "available": true,
+    "mask": "masks/png/black_T01_1.2m.png",
+    "overlay": "masks/overlay/black_T01_1.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1536
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": true
+   },
+   "1.7": {
+    "sample_id": "black_T02_1.7m",
+    "available": true,
+    "mask": "masks/png/black_T02_1.7m.png",
+    "overlay": "masks/overlay/black_T02_1.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1282
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.2": {
+    "sample_id": "black_T03_2.2m",
+    "available": true,
+    "mask": "masks/png/black_T03_2.2m.png",
+    "overlay": "masks/overlay/black_T03_2.2m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1147
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "2.7": {
+    "sample_id": "black_T04_2.7m",
+    "available": true,
+    "mask": "masks/png/black_T04_2.7m.png",
+    "overlay": "masks/overlay/black_T04_2.7m.jpg",
+    "bbox_xyxy": [
+     0,
+     0,
+     2048,
+     1075
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.2": {
+    "sample_id": "black_T05_3.2m",
+    "available": true,
+    "mask": "masks/png/black_T05_3.2m.png",
+    "overlay": "masks/overlay/black_T05_3.2m.jpg",
+    "bbox_xyxy": [
+     40,
+     0,
+     2035,
+     1047
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "3.7": {
+    "sample_id": "black_T06_3.7m",
+    "available": true,
+    "mask": "masks/png/black_T06_3.7m.png",
+    "overlay": "masks/overlay/black_T06_3.7m.jpg",
+    "bbox_xyxy": [
+     157,
+     0,
+     1904,
+     1008
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.2": {
+    "sample_id": "black_T07_4.2m",
+    "available": true,
+    "mask": "masks/png/black_T07_4.2m.png",
+    "overlay": "masks/overlay/black_T07_4.2m.jpg",
+    "bbox_xyxy": [
+     273,
+     0,
+     1799,
+     960
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "4.7": {
+    "sample_id": "black_T08_4.7m",
+    "available": true,
+    "mask": "masks/png/black_T08_4.7m.png",
+    "overlay": "masks/overlay/black_T08_4.7m.jpg",
+    "bbox_xyxy": [
+     349,
+     0,
+     1705,
+     952
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.2": {
+    "sample_id": "black_T09_5.2m",
+    "available": true,
+    "mask": "masks/png/black_T09_5.2m.png",
+    "overlay": "masks/overlay/black_T09_5.2m.jpg",
+    "bbox_xyxy": [
+     413,
+     0,
+     1641,
+     929
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "5.7": {
+    "sample_id": "black_T10_5.7m",
+    "available": true,
+    "mask": "masks/png/black_T10_5.7m.png",
+    "overlay": "masks/overlay/black_T10_5.7m.jpg",
+    "bbox_xyxy": [
+     467,
+     0,
+     1587,
+     916
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.2": {
+    "sample_id": "black_T11_6.2m",
+    "available": true,
+    "mask": "masks/png/black_T11_6.2m.png",
+    "overlay": "masks/overlay/black_T11_6.2m.jpg",
+    "bbox_xyxy": [
+     513,
+     0,
+     1549,
+     903
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   },
+   "6.7": {
+    "sample_id": "black_T12_6.7m",
+    "available": true,
+    "mask": "masks/png/black_T12_6.7m.png",
+    "overlay": "masks/overlay/black_T12_6.7m.jpg",
+    "bbox_xyxy": [
+     546,
+     0,
+     1505,
+     886
+    ],
+    "source": "hand-drawn",
+    "image_size": [
+     2048,
+     1536
+    ],
+    "full_frame": false
+   }
+  }
+ }
+}

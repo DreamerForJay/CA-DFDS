@@ -1,11 +1,12 @@
 {
   "generated_by": "CA-DFDS-finals/scripts/export_web_assets.py",
   "source": "CA-DFDS-finals/results/demo (see each README.md there)",
-  "note": "All numbers come from CA-DFDS-finals results/ (CARLA simulation, 1.2–6.7 m test set). Do not edit by hand; re-export.",
+  "note": "All numbers come from CA-DFDS-finals results/ (CARLA simulation). C-A1…C-M1 = 1.2–6.7 m test set (12 discrete distances); C-J1/C-L1 = continuous CARLA sequences (scripts/gen_continuous.py), different data. Do not edit by hand; re-export.",
   "assets": [
     {
       "code": "C-A1",
       "folder": "assets/demo/C-A1_teaser",
+      "scenario": null,
       "title": "Teaser：單張失焦影像 → 車距",
       "caption": "紅色消防車由 6.7 m 接近到 1.2 m（資料集 12 個距離，非連續拍攝）。左：輸入＋遮罩；中：CIECAM02 清晰度熱圖；右：估測 vs 真實距離。",
       "files": [
@@ -22,11 +23,14 @@
     {
       "code": "C-B1",
       "folder": "assets/demo/C-B1_camera_setup",
+      "scenario": null,
       "title": "拍攝配置",
-      "caption": "40 mm、f/1.4＋f/22、對焦 15 m、相機高 0.8 m；距離 = 相機到前車車尾（CARLA get_dataset2.py 參數）。",
+      "caption": "40 mm、f/1.4＋f/22、對焦 15 m、相機高 0.8 m；距離 = 相機到前車車尾（CARLA get_dataset2.py 參數）。 camera_views_short.mp4：CARLA 側面第三人稱＋俯視＋相機視角同步（S1），標出測距端點（車尾）。",
       "files": [
         "poster.jpg",
         "summary.json",
+        "camera_views_short.mp4",
+        "camera_views.jpg",
         "camera_setup.jpg",
         "camera_views.jpg"
       ],
@@ -35,6 +39,7 @@
     {
       "code": "C-C1",
       "folder": "assets/demo/C-C1_input_output",
+      "scenario": null,
       "title": "輸入 → 輸出（逐步）",
       "caption": "同一張影像：輸入 → 遮罩 → J／a_c／b_c → 加權拉普拉斯清晰度 → σ → 校正曲線 → 距離。近／中／遠三個距離，每步一張圖，可做步驟滑桿。",
       "files": [
@@ -73,6 +78,7 @@
     {
       "code": "C-D1",
       "folder": "assets/demo/C-D1_defocus_theory",
+      "scenario": null,
       "title": "為什麼對焦在 15 m",
       "caption": "薄透鏡模糊圈 vs 距離：後對焦（15 m）在 1–7 m 單調、無歧義；f/22 幾乎不模糊。",
       "files": [
@@ -94,6 +100,7 @@
     {
       "code": "C-E1",
       "folder": "assets/demo/C-E1_method_compare",
+      "scenario": null,
       "title": "四方法同步比較",
       "caption": "同一張影像、同一幀：Depth Pro（2024）、UniDepthV2（2025）、STMAP（1994）、CA-DFDS。深度模型已用同一校正集線性校正；STMAP 需兩張不同光圈影像。",
       "files": [
@@ -165,6 +172,7 @@
     {
       "code": "C-F1",
       "folder": "assets/demo/C-F1_before_after",
+      "scenario": null,
       "title": "前後對照：旋轉 180°、灰階 vs CIECAM02",
       "caption": "旋轉 180° 後 CA-DFDS 結果不變；深度模型與 STMAP 變差。另附灰階與 CIECAM02 清晰度熱圖成對圖（可做拖曳對照）。",
       "files": [
@@ -235,6 +243,7 @@
     {
       "code": "C-H1",
       "folder": "assets/demo/C-H1_leaderboard",
+      "scenario": null,
       "title": "排行榜（CARLA 480 張）",
       "caption": "各方法 RMSE、近／遠距離、自動遮罩、旋轉 180°、時間；方法附年份與出處。",
       "files": [
@@ -247,6 +256,7 @@
     {
       "code": "C-I1",
       "folder": "assets/demo/C-I1_analysis",
+      "scenario": null,
       "title": "分析圖表",
       "caption": "誤差 vs 距離、各車色、22 個車色資料夾；charts.json 為原始數據，可做互動圖。",
       "files": [
@@ -260,6 +270,7 @@
     {
       "code": "C-K1",
       "folder": "assets/demo/C-K1_failure_cases",
+      "scenario": null,
       "title": "失敗案例",
       "caption": "每張圖一句原因（captions.json）。",
       "files": [
@@ -279,6 +290,7 @@
     {
       "code": "C-M1",
       "folder": "assets/demo/C-M1_timing",
+      "scenario": null,
       "title": "即時性",
       "caption": "CA-DFDS 每張處理時間：CPU 與 GPU 版 CIECAM02（RMSE 相同）。",
       "files": [
@@ -286,6 +298,162 @@
         "timing.jpg"
       ],
       "numbers": {}
+    },
+    {
+      "code": "C-G1",
+      "folder": "assets/demo/C-G1_gui",
+      "scenario": null,
+      "title": "GUI v3 操作錄影",
+      "caption": "實際操作新版 GUI：資料集影像 → 自動遮罩（YOLO11 → SAM）→ 6 種方法同時估測（1.7／3.7／6.2 m）→ CARLA 連續影片模式。只擷取 GUI 視窗。",
+      "files": [
+        "gui_v3_walkthrough.mp4"
+      ],
+      "numbers": {}
+    },
+    {
+      "code": "C-J1",
+      "folder": "assets/demo/C-J1_continuous/S1_approach",
+      "scenario": "S1_approach",
+      "title": "S1 連續接近 6.7 → 1.2 m",
+      "caption": "CARLA 連續 30 fps、每幀實際推論（300 幀，1.2–6.7 m）。video_short = 三聯畫面＋側面／俯視＋每幀計算時間；compare_short = 四方法同步比較＋逐幀誤差曲線。",
+      "files": [
+        "video_short.mp4",
+        "compare_short.mp4",
+        "poster.jpg",
+        "per_frame.csv",
+        "summary.json"
+      ],
+      "numbers": {
+        "rmse_m": {
+          "cadfds": 0.3319,
+          "stmap": 0.3804,
+          "unidepth": 0.3354,
+          "depthpro": 0.355
+        },
+        "rmse_le_3_7m": {
+          "cadfds": 0.1549,
+          "stmap": 0.4057,
+          "unidepth": 0.4398,
+          "depthpro": 0.4483
+        },
+        "cadfds_ms_median": 34.14
+      }
+    },
+    {
+      "code": "C-J1",
+      "folder": "assets/demo/C-J1_continuous/S2_roundtrip",
+      "scenario": "S2_roundtrip",
+      "title": "S2 前車往返 1.2 ↔ 6.7 m",
+      "caption": "CARLA 連續 30 fps、每幀實際推論（480 幀，1.2–6.7 m）。video_short = 三聯畫面＋側面／俯視＋每幀計算時間；compare_short = 四方法同步比較＋逐幀誤差曲線。",
+      "files": [
+        "video_short.mp4",
+        "compare_short.mp4",
+        "poster.jpg",
+        "per_frame.csv",
+        "summary.json"
+      ],
+      "numbers": {
+        "rmse_m": {
+          "cadfds": 0.2479,
+          "stmap": 0.5916,
+          "unidepth": 0.5707,
+          "depthpro": 0.2646
+        },
+        "rmse_le_3_7m": {
+          "cadfds": 0.0993,
+          "stmap": 0.7541,
+          "unidepth": 0.7452,
+          "depthpro": 0.3143
+        },
+        "cadfds_ms_median": 35.85
+      }
+    },
+    {
+      "code": "C-J1",
+      "folder": "assets/demo/C-J1_continuous/S3_colors",
+      "scenario": "S3_colors",
+      "title": "S3 四種未參與校正的車色連續接近",
+      "caption": "CARLA 連續 30 fps、每幀實際推論（360 幀，1.2–6.7 m）。video_short = 三聯畫面＋側面／俯視＋每幀計算時間；compare_short = 四方法同步比較＋逐幀誤差曲線。",
+      "files": [
+        "video_short.mp4",
+        "compare_short.mp4",
+        "poster.jpg",
+        "per_frame.csv",
+        "summary.json"
+      ],
+      "numbers": {
+        "rmse_m": {
+          "cadfds": 0.3542,
+          "stmap": 0.4434,
+          "unidepth": 0.3404,
+          "depthpro": 0.3746
+        },
+        "rmse_le_3_7m": {
+          "cadfds": 0.138,
+          "stmap": 0.4062,
+          "unidepth": 0.4591,
+          "depthpro": 0.4604
+        },
+        "cadfds_ms_median": 33.95
+      }
+    },
+    {
+      "code": "C-L1",
+      "folder": "assets/demo/C-L1_applications/S4_parking",
+      "scenario": "S4_parking",
+      "title": "S4 停車場（兩側有停放車輛）",
+      "caption": "CARLA 連續 30 fps、每幀實際推論（240 幀，1.5–6.7 m）。video_short = 三聯畫面＋側面／俯視＋每幀計算時間；compare_short = 四方法同步比較＋逐幀誤差曲線。",
+      "files": [
+        "video_short.mp4",
+        "compare_short.mp4",
+        "poster.jpg",
+        "per_frame.csv",
+        "summary.json"
+      ],
+      "numbers": {
+        "rmse_m": {
+          "cadfds": 0.2925,
+          "stmap": 0.2997,
+          "unidepth": 0.5623,
+          "depthpro": 0.5232
+        },
+        "rmse_le_3_7m": {
+          "cadfds": 0.234,
+          "stmap": 0.1904,
+          "unidepth": 0.7701,
+          "depthpro": 0.3407
+        },
+        "cadfds_ms_median": 31.5
+      }
+    },
+    {
+      "code": "C-L1",
+      "folder": "assets/demo/C-L1_applications/S5_agv",
+      "scenario": "S5_agv",
+      "title": "S5 倉儲 AGV 低視角（相機高 0.35 m，與校正不同）",
+      "caption": "CARLA 連續 30 fps、每幀實際推論（300 幀，1.2–3.0 m）。video_short = 三聯畫面＋側面／俯視＋每幀計算時間；compare_short = 四方法同步比較＋逐幀誤差曲線。",
+      "files": [
+        "video_short.mp4",
+        "compare_short.mp4",
+        "poster.jpg",
+        "per_frame.csv",
+        "summary.json"
+      ],
+      "numbers": {
+        "rmse_m": {
+          "cadfds": 1.2456,
+          "stmap": 4.2047,
+          "unidepth": 0.528,
+          "depthpro": 0.264
+        },
+        "rmse_le_3_7m": {
+          "cadfds": 1.2456,
+          "stmap": 4.2047,
+          "unidepth": 0.528,
+          "depthpro": 0.264
+        },
+        "cadfds_ms_median": 35.47
+      }
     }
   ]
 }
